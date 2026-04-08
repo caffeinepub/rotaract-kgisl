@@ -1,0 +1,107 @@
+// Version: 1.0.0
+type Award__209772995 =
+  {
+    badgeImage : ?ExternalBlob__246066408;
+    createdAt : Timestamp__622751799;
+    description : Text;
+    id : ContentId__949974698;
+    recipientName : Text;
+    title : Text;
+    year : Text
+  };
+type ContentId__868183611 = Nat;
+type ContentId__949974698 = ContentId__868183611;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Event__1057944999 =
+  {
+    createdAt : Timestamp__622751799;
+    date : Text;
+    description : Text;
+    id : ContentId__949974698;
+    title : Text
+  };
+type ExternalBlob__246066408 = Blob;
+type GalleryPhoto__856493196 =
+  {
+    caption : Text;
+    createdAt : Timestamp__622751799;
+    displayOrder : Nat;
+    eventId : ContentId__949974698;
+    id : ContentId__949974698;
+    image : ExternalBlob__246066408
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ProjectCategory__218695544 =
+  {#community; #education; #environment; #health; #professionalDevelopment};
+type Project__797400181 =
+  {
+    category : ProjectCategory__218695544;
+    createdAt : Timestamp__622751799;
+    description : Text;
+    id : ContentId__949974698;
+    posterImage : ?ExternalBlob__246066408;
+    title : Text;
+    year : Text
+  };
+type TeamMember__1012942943 =
+  {
+    bio : Text;
+    displayOrder : Nat;
+    id : ContentId__949974698;
+    isCharterMember : Bool;
+    name : Text;
+    photo : ?ExternalBlob__246066408;
+    position : Text
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__622751799 = Timestamp__301639476;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable awards :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Award__209772995]];
+      var elementIndex : Nat__490723111
+    };
+  stable events :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Event__1057944999]];
+      var elementIndex : Nat__490723111
+    };
+  stable galleryPhotos :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?GalleryPhoto__856493196]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextId : {var value : Nat};
+  stable projects :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Project__797400181]];
+      var elementIndex : Nat__490723111
+    };
+  stable teamMembers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TeamMember__1012942943]];
+      var elementIndex : Nat__490723111
+    }
+};

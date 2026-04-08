@@ -1,0 +1,151 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type TeamMemberInput = 
+ record {
+   bio: text;
+   isCharterMember: bool;
+   name: text;
+   photo: opt ExternalBlob;
+   position: text;
+ };
+type TeamMember = 
+ record {
+   bio: text;
+   displayOrder: nat;
+   id: ContentId;
+   isCharterMember: bool;
+   name: text;
+   photo: opt ExternalBlob;
+   position: text;
+ };
+type ProjectInput = 
+ record {
+   category: ProjectCategory;
+   description: text;
+   posterImage: opt ExternalBlob;
+   title: text;
+   year: text;
+ };
+type ProjectCategory = 
+ variant {
+   community;
+   education;
+   environment;
+   health;
+   professionalDevelopment;
+ };
+type Project = 
+ record {
+   category: ProjectCategory;
+   createdAt: Timestamp;
+   description: text;
+   id: ContentId;
+   posterImage: opt ExternalBlob;
+   title: text;
+   year: text;
+ };
+type GalleryPhotoInput = 
+ record {
+   caption: text;
+   eventId: ContentId;
+   image: ExternalBlob;
+ };
+type GalleryPhoto = 
+ record {
+   caption: text;
+   createdAt: Timestamp;
+   displayOrder: nat;
+   eventId: ContentId;
+   id: ContentId;
+   image: ExternalBlob;
+ };
+type ExternalBlob = blob;
+type EventInput = 
+ record {
+   date: text;
+   description: text;
+   title: text;
+ };
+type Event = 
+ record {
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   id: ContentId;
+   title: text;
+ };
+type ContentId = nat;
+type AwardInput = 
+ record {
+   badgeImage: opt ExternalBlob;
+   description: text;
+   recipientName: text;
+   title: text;
+   year: text;
+ };
+type Award = 
+ record {
+   badgeImage: opt ExternalBlob;
+   createdAt: Timestamp;
+   description: text;
+   id: ContentId;
+   recipientName: text;
+   title: text;
+   year: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addAward: (input: AwardInput) -> (Award);
+  addEvent: (input: EventInput) -> (Event);
+  addGalleryPhoto: (input: GalleryPhotoInput) -> (GalleryPhoto);
+  addProject: (input: ProjectInput) -> (Project);
+  addTeamMember: (input: TeamMemberInput) -> (TeamMember);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteAward: (id: ContentId) -> (bool);
+  deleteEvent: (id: ContentId) -> (bool);
+  deleteGalleryPhoto: (id: ContentId) -> (bool);
+  deleteProject: (id: ContentId) -> (bool);
+  deleteTeamMember: (id: ContentId) -> (bool);
+  getCallerUserRole: () -> (UserRole) query;
+  getGalleryByEvent: (eventId: ContentId) -> (vec GalleryPhoto) query;
+  isCallerAdmin: () -> (bool) query;
+  listAwards: () -> (vec Award) query;
+  listEvents: () -> (vec Event) query;
+  listGalleryPhotos: () -> (vec GalleryPhoto) query;
+  listProjects: () -> (vec Project) query;
+  listTeamMembers: () -> (vec TeamMember) query;
+  reorderGalleryPhotos: (eventId: ContentId, orderedIds: vec ContentId) ->
+   (bool);
+  reorderTeamMembers: (orderedIds: vec ContentId) -> (bool);
+  updateAward: (id: ContentId, input: AwardInput) -> (bool);
+  updateEvent: (id: ContentId, input: EventInput) -> (bool);
+  updateProject: (id: ContentId, input: ProjectInput) -> (bool);
+  updateTeamMember: (id: ContentId, input: TeamMemberInput) -> (bool);
+}

@@ -1,0 +1,23 @@
+{
+  "overview": "A modern gold & black website for the Rotaract Club of KGiSL Institute of Technology, featuring the 2026-2027 AURA presidency theme, public showcase of projects, events, leadership, and achievements, plus a login-protected admin panel for the team to manage all content without touching code.",
+  "features": [
+    "Gold & black premium design with AURA theme hero",
+    "Public showcase: projects, events, gallery, leadership, achievements",
+    "Login-protected admin panel for full content management",
+    "Photo & poster uploads via object storage",
+    "Instagram & LinkedIn social profile links",
+    "Leadership board for 2026-2027 team",
+    "Achievements & Awards section with recognition badges"
+  ],
+  "category": "club-website",
+  "tags": [
+    "rotaract",
+    "club",
+    "website",
+    "admin-panel",
+    "gallery",
+    "gold-black",
+    "kgisl"
+  ],
+  "last_updated": "2026-04-08T16:30:14.830Z"
+}
